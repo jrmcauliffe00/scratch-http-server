@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #0a0a0f;
+    min-height: 100vh;
+    color: #e0e0e0;
+}
+
+.dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #1a1a2e;
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #00ff88;
+    text-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.status-dot.connected {
+    background: #00ff88;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.status-dot.disconnected {
+    background: #ff4757;
+    box-shadow: 0 0 10px #ff4757;
+}
+
+/* Stats Bar */
+.stats-bar {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat {
+    background: linear-gradient(145deg, #12121a, #1a1a28);
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    border: 1px solid #252535;
+    flex: 1;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #00ff88;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+button, select {
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #252535;
+    background: #12121a;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: #00ff88;
+    color: #0a0a0f;
+    border-color: #00ff88;
+}
+
+button.active {
+    background: #ff4757;
+    border-color: #ff4757;
+    color: white;
+}
+
+select:hover {
+    border-color: #00ff88;
+}
+
+select:focus {
+    outline: none;
+    border-color: #00ff88;
+}
+
+/* Table */
+.connections-table {
+    background: linear-gradient(145deg, #12121a, #0d0d14);
+    border-radius: 12px;
+    border: 1px solid #252535;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #1a1a28;
+    padding: 1rem;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    border-bottom: 1px solid #252535;
+}
+
+td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid #1a1a28;
+    font-size: 0.85rem;
+}
+
+tr:hover {
+    background: rgba(0, 255, 136, 0.05);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* State badges */
+.state-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.state-ESTABLISHED {
+    background: rgba(0, 255, 136, 0.15);
+    color: #00ff88;
+}
+
+.state-LISTEN {
+    background: rgba(0, 170, 255, 0.15);
+    color: #00aaff;
+}
+
+.state-TIME_WAIT {
+    background: rgba(255, 170, 0, 0.15);
+    color: #ffaa00;
+}
+
+.state-CLOSE_WAIT {
+    background: rgba(255, 71, 87, 0.15);
+    color: #ff4757;
+}
+
+.state-default {
+    background: rgba(128, 128, 128, 0.15);
+    color: #888;
+}
+
+/* Protocol colors */
+.protocol-tcp4, .protocol-tcp6 {
+    color: #00aaff;
+}
+
+.protocol-udp4, .protocol-udp6 {
+    color: #ff88ff;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 4rem;
+    color: #444;
+}
+
+.empty-state p {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.loading {
+    animation: pulse 1.5s infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #252535;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #353545;
+}
